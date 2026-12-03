@@ -34,10 +34,11 @@ Reference this preset in a project's `renovate.json`:
   forever and saying so in a place that reads like a pending build. The two rules together mean the
   same kind of patch can show up after twelve hours or after five days, and the version itself does
   not say which case it is.
-- **JDK spelling**: a JDK update in a workflow keeps the short spelling `25.0.5+8` instead of
-  `25.0.5+8.0.LTS`, the form the Adoptium API reports. `setup-java` finds only the short form in the
-  tool cache of the runner; with the long one every job downloads the JDK from GitHub's release
-  storage, and fails when that storage does.
+- **JDK**: the workflows name only the major version, `java-version: 25`, so `setup-java` takes
+  the JDK 25 the runner brings along and asks nobody. An exact version stops matching the runner's
+  tool cache as soon as the runner image moves to another build, and then every job asks the
+  Adoptium API and downloads the JDK, which failed in busy nights. A new major such as 27 is not
+  proposed.
 
 ### No pull request yet: waiting or blocked
 
