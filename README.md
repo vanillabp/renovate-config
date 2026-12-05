@@ -83,35 +83,21 @@ itself: a pull request which moves one of its client pins calls the matrix and w
 
 ## Who runs it
 
-Renovate does not appear by itself. Two ways exist: the app Mend hosts, and a Renovate process of
-our own. Right now the hosted app is installed on this organisation, and it is what opens the pull
-requests. Its scope, meaning which repositories it may touch, is set in GitHub rather than at Mend:
-organisation settings, GitHub Apps, Renovate, Configure. An account at Mend is not needed for that,
-their portal link in every dependency dashboard is an offer and not a requirement.
+The app Mend hosts runs Renovate for these repositories. Its scope, meaning which repositories it
+may touch, is set in GitHub rather than at Mend: organisation settings, GitHub Apps, Renovate,
+Repository access. An account at Mend is not needed for that, their portal link in every
+dependency dashboard is an offer and not a requirement.
 
-The process of our own lives in `.github/workflows/renovate.yaml` and is DORMANT: it has no
-schedule and starts only when somebody dispatches it. It exists because the hosted app had reached
-exactly one of six repositories for months, and because a token we grant and revoke ourselves is
-the fallback if the app stops covering everything. Whichever of the two stays, the other has to go:
-both use the same `renovate/*` branches and the same dashboard, and the one running last overwrites
-the other.
+A new repository joins in two steps: add it to the app's repository access, and commit a
+`renovate.json` which extends this preset. Everything about WHAT is updated stays in the preset.
 
-That workflow runs daily and processes the whole organisation, so a new repository joins by
-committing a `renovate.json` which extends this preset. A repository without one is skipped rather
-than offered an onboarding pull request, which keeps archived experiments and read-only mirrors out.
-The runner brings no rules of its own; `self-hosted.js` says which repositories to look at, and
-everything about WHAT is updated stays in the preset.
+There used to be a second way, a Renovate process of our own in a workflow of this repository,
+kept dormant as a fallback while the hosted app reached only one repository. Since the hosted app
+covers all of them, that workflow and its `self-hosted.js` are gone. Two Renovate instances on one
+repository would share the `renovate/*` branches and the dependency dashboard and overwrite each
+other, so only one may run.
 
-Two things it needs from a person:
-
-- the secret `RENOVATE_TOKEN`, a token with `repo` and `workflow`. The second scope is what allows
-  Renovate to fix a pinned GitHub Action; without it a deprecated action is reported and never
-  touched.
-- a first run with the `dryRun` input of the workflow set. It logs every decision and writes
-  nothing, which is the cheapest way to see whether the preset does what its description claims
-  before twenty pull requests appear at once.
-
-The blueprints live in an organisation of their own and have their own runner, for one repository
-only: `vanillabp-blueprints/blueprints`. The blueprint repositories next to it are read-only
-mirrors, force-pushed from that monorepo by its split job, so a pull request against one of them
-would be overwritten by the next split.
+The blueprints live in an organisation of their own, where the hosted app is installed for one
+repository only: `vanillabp-blueprints/blueprints`. The blueprint repositories next to it are
+read-only mirrors, force-pushed from that monorepo by its split job, so a pull request against one
+of them would be overwritten by the next split.
