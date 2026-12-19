@@ -181,6 +181,18 @@
       "description": "A major is read by a person. It is the update where a green build proves the least, since nothing compiles differently until something behaves differently.",
       "matchUpdateTypes": ["major"],
       "automerge": false
+    },
+    {
+      "description": "json-path follows Quarkus, not Renovate. The Quarkus BOM manages rest-assured but not json-path, so a Quarkus module pins json-path at the rest-assured version of that BOM. A newer json-path mixes two REST Assured versions in the Quarkus tests, and @QuarkusTest fails at the start. Raise it together with the Quarkus update which raises rest-assured. The rule also stops the switch to json-path-gpath, a name which exists only from 6.3.0 on. It lives in the preset because the forks keep their own renovate.json: the Camunda 7 adapter's rule never reaches them by the sync.",
+      "matchDatasources": ["maven"],
+      "matchPackageNames": ["io.rest-assured:json-path", "io.rest-assured:json-path-gpath"],
+      "enabled": false
+    },
+    {
+      "description": "shrinkwrap-api follows Quarkus, not Renovate. The Quarkus test framework brings shrinkwrap-impl-base through shrinkwrap-depchain, whose version the Quarkus BOM manages. The api has to stay at that same version: shrinkwrap-api 2 moved classes which impl-base 1.2 still loads, and every QuarkusUnitTest fails at the start. Raise it together with the Quarkus update which raises shrinkwrap-depchain.",
+      "matchDatasources": ["maven"],
+      "matchPackageNames": ["org.jboss.shrinkwrap:shrinkwrap-api"],
+      "enabled": false
     }
   ]
 }
