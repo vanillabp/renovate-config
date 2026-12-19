@@ -81,6 +81,19 @@ A pull request builds one release line, while the whole matrix runs nightly, so 
 breaks another line would be merged and show up in the night. The Camunda 8 adapter closes that hole
 itself: a pull request which moves one of its client pins calls the matrix and waits for it.
 
+## What never gets a pull request
+
+Two test libraries of the Quarkus modules are pinned by hand and never raised by Renovate:
+`io.rest-assured:json-path` and `org.jboss.shrinkwrap:shrinkwrap-api`. The Quarkus BOM does not
+manage them, but each one has to match a library which the BOM does manage: json-path the version
+of rest-assured, shrinkwrap-api the version of shrinkwrap-depchain. A newer version on its own
+mixes two versions of the same library in the Quarkus tests, and the tests fail at the start. So
+both are raised together with the Quarkus update which raises their partner.
+
+The rules live in this preset and not in each repository, because the Operaton and CIB seven
+adapters keep their own `renovate.json`. A rule in the Camunda 7 adapter never reaches them by the
+sync.
+
 ## Who runs it
 
 The app Mend hosts runs Renovate for these repositories. Its scope, meaning which repositories it
