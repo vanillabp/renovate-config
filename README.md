@@ -2,6 +2,17 @@
 
 Shared [Renovate](https://docs.renovatebot.com/) preset for all VanillaBP repositories. This ensures consistent dependency update grouping and scheduling across projects.
 
+1. [Usage](#usage)<br>
+   How a repository uses this preset in its `renovate.json`.
+2. [What it does](#what-it-does)<br>
+   When pull requests open, how updates are grouped, and how old a release must be.
+3. [What merges itself](#what-merges-itself)<br>
+   Which updates merge once the checks pass, and which ones wait for a person.
+4. [What never gets a pull request](#what-never-gets-a-pull-request)<br>
+   Two test libraries of the Quarkus modules which are raised by hand.
+5. [Who runs it](#who-runs-it)<br>
+   The app Mend hosts, and how a new repository joins.
+
 ## Usage
 
 Reference this preset in a project's `renovate.json`:
