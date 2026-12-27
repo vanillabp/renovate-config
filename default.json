@@ -193,6 +193,66 @@
       "matchDatasources": ["maven"],
       "matchPackageNames": ["org.jboss.shrinkwrap:shrinkwrap-api"],
       "enabled": false
+    },
+    {
+      "description": "The six repositories of the Business Cockpit have to name the same version of Quarkus, Spring Boot and JaCoCo, which the chain check of vanillabp/business-cockpit compares. A pull request which merges itself moves one of them and leaves the others behind. So in these six no update of the three merges itself. The first pull request of Renovate starts the worker 'chain-raise' of vanillabp/ops, which raises the version in all six and merges when all are green. Each of the three has a group of its own, because the worker raises that version alone and anything else in the same pull request would stay behind. These rules come last and therefore win.",
+      "matchRepositories": [
+        "vanillabp/business-cockpit",
+        "vanillabp/business-cockpit-camunda7-adapter",
+        "vanillabp/business-cockpit-camunda8-adapter",
+        "vanillabp/business-cockpit-cibseven-adapter",
+        "vanillabp/business-cockpit-operaton-adapter",
+        "vanillabp/business-cockpit-process-engine-api-adapter"
+      ],
+      "matchDatasources": [
+        "maven"
+      ],
+      "matchPackageNames": [
+        "io.quarkus{/,}**"
+      ],
+      "groupName": "cockpit chain: quarkus",
+      "automerge": false,
+      "platformAutomerge": false
+    },
+    {
+      "description": "The same for Spring Boot. Spring Cloud and the Spring Framework are not part of the raise, so they stay in the groups above.",
+      "matchRepositories": [
+        "vanillabp/business-cockpit",
+        "vanillabp/business-cockpit-camunda7-adapter",
+        "vanillabp/business-cockpit-camunda8-adapter",
+        "vanillabp/business-cockpit-cibseven-adapter",
+        "vanillabp/business-cockpit-operaton-adapter",
+        "vanillabp/business-cockpit-process-engine-api-adapter"
+      ],
+      "matchDatasources": [
+        "maven"
+      ],
+      "matchPackageNames": [
+        "org.springframework.boot{/,}**"
+      ],
+      "groupName": "cockpit chain: spring boot",
+      "automerge": false,
+      "platformAutomerge": false
+    },
+    {
+      "description": "The same for JaCoCo, a minor included.",
+      "matchRepositories": [
+        "vanillabp/business-cockpit",
+        "vanillabp/business-cockpit-camunda7-adapter",
+        "vanillabp/business-cockpit-camunda8-adapter",
+        "vanillabp/business-cockpit-cibseven-adapter",
+        "vanillabp/business-cockpit-operaton-adapter",
+        "vanillabp/business-cockpit-process-engine-api-adapter"
+      ],
+      "matchDatasources": [
+        "maven"
+      ],
+      "matchPackageNames": [
+        "org.jacoco{/,}**"
+      ],
+      "groupName": "cockpit chain: jacoco",
+      "automerge": false,
+      "platformAutomerge": false
     }
   ]
 }

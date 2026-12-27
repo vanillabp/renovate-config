@@ -69,6 +69,12 @@ merges itself once the required checks passed:
   Lombok) for a minor as well, since they never reach a released artifact
 - GitHub Actions for a minor, a patch and a digest
 
+One exception holds for the six repositories of the Business Cockpit. An application runs them
+together, so they have to name the same version of Quarkus, Spring Boot and JaCoCo. No update of
+these three merges itself there, a patch included. The first pull request of Renovate starts a worker
+of [ops](https://github.com/vanillabp/ops), which raises the version in all six and merges when all
+of them are green.
+
 Three kinds of update stay with a person, and each for its own reason:
 
 - **A minor of Spring Boot or Quarkus**, because the README of every repository names the platform
